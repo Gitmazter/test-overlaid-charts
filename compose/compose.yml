@@ -1,0 +1,18 @@
+services:
+  # web:
+  #   build: .
+  #   ports:
+  #     - "5000:5000"
+  #   volumes:
+  #     - .:/code
+  #   environment:
+  #     FLASK_ENV: development
+  pool-finder:
+    build: ../pool-finder
+    network_mode: host
+    volumes:
+      - ./pool-finder:/app
+    environment:
+      - RPC_URL=${RPC_URL}
+      - BIRDEYE_KEY=${BIRDEYE_KEY}
+  
